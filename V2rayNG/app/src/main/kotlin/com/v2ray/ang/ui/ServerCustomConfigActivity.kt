@@ -52,12 +52,12 @@ class ServerCustomConfigActivity : BaseActivity() {
      * bingding seleced server config
      */
     private fun bindingServer(config: ServerConfig): Boolean {
-        binding.etRemarks.text = Utils.getEditable(config.remarks)
+        binding.etRemarks?.text = Utils.getEditable(config.remarks)
         val raw = serverRawStorage?.decodeString(editGuid)
         if (raw.isNullOrBlank()) {
-            binding.editor.setTextContent(Utils.getEditable(config.fullConfig?.toPrettyPrinting().orEmpty()))
+            binding.editor?.setTextContent(Utils.getEditable(config.fullConfig?.toPrettyPrinting().orEmpty()))
         } else {
-            binding.editor.setTextContent(Utils.getEditable(raw))
+            binding.editor?.setTextContent(Utils.getEditable(raw))
         }
         return true
     }
@@ -66,7 +66,7 @@ class ServerCustomConfigActivity : BaseActivity() {
      * clear or init server config
      */
     private fun clearServer(): Boolean {
-        binding.etRemarks.text = null
+        binding.etRemarks?.text = null
         return true
     }
 
@@ -74,13 +74,13 @@ class ServerCustomConfigActivity : BaseActivity() {
      * save server config
      */
     private fun saveServer(): Boolean {
-        if (TextUtils.isEmpty(binding.etRemarks.text.toString())) {
+        if (TextUtils.isEmpty(binding.etRemarks?.text.toString())) {
             toast(R.string.server_lab_remarks)
             return false
         }
 
         val v2rayConfig = try {
-            Gson().fromJson(binding.editor.text.toString(), V2rayConfig::class.java)
+            Gson().fromJson(binding.editor?.text?.toString() ?: "", V2rayConfig::class.java)
         } catch (e: Exception) {
             e.printStackTrace()
             ToastCompat.makeText(this, "${getString(R.string.toast_malformed_josn)} ${e.cause?.message}", Toast.LENGTH_LONG).show()
@@ -88,11 +88,11 @@ class ServerCustomConfigActivity : BaseActivity() {
         }
 
         val config = MmkvManager.decodeServerConfig(editGuid) ?: ServerConfig.create(EConfigType.CUSTOM)
-        config.remarks = binding.etRemarks.text.toString().trim()
+        config.remarks = binding.etRemarks?.text.toString().trim()
         config.fullConfig = v2rayConfig
 
         MmkvManager.encodeServerConfig(editGuid, config)
-        serverRawStorage?.encode(editGuid, binding.editor.text.toString())
+        serverRawStorage?.encode(editGuid, binding.editor?.text?.toString() ?: "")
         toast(R.string.toast_success)
         finish()
         return true

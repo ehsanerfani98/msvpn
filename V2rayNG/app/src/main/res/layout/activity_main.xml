@@ -214,23 +214,30 @@
                 </LinearLayout>
 
 
-                <com.google.android.material.floatingactionbutton.FloatingActionButton
-                    android:id="@+id/fab"
+                <com.github.jorgecastilloprz.FABProgressCircle
+                    android:id="@+id/fabProgressCircle"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
                     android:layout_alignParentBottom="true"
-                    android:layout_gravity="bottom|end"
-                    android:layout_marginLeft="16dp"
-                    android:layout_marginTop="16dp"
-                    android:layout_marginRight="16dp"
-                    android:layout_marginBottom="8dp"
-                    android:clickable="true"
-                    android:contentDescription="M connect button"
-                    android:focusable="true"
-                    android:nextFocusLeft="@+id/layout_test"
-                    android:src="@drawable/ic_stat_name_m2"
-                    app:layout_anchorGravity="bottom|right|end" />
+                    android:layout_gravity="bottom|end">
+
+                    <com.google.android.material.floatingactionbutton.FloatingActionButton
+                        android:id="@+id/fab"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginLeft="16dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginRight="16dp"
+                        android:layout_marginBottom="8dp"
+                        android:clickable="true"
+                        android:contentDescription="M connect button"
+                        android:focusable="true"
+                        android:nextFocusLeft="@+id/layout_test"
+                        android:src="@drawable/ic_stat_name_m2"
+                        app:layout_anchorGravity="bottom|right|end" />
+
+                </com.github.jorgecastilloprz.FABProgressCircle>
 
 
             </androidx.coordinatorlayout.widget.CoordinatorLayout>

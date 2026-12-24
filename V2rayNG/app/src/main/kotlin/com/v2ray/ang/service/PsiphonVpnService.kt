@@ -457,8 +457,8 @@ class PsiphonVpnService : VpnService(), PsiphonTunnel.HostService {
             .addAction(R.drawable.ic_close_grey_800_24dp, "Stop", stopPendingIntent)
             .build()
 
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-            startForeground(NOTIFICATION_ID, notification, android.content.pm.ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+        if (Build.VERSION.SDK_INT >= 34) {
+            startForeground(NOTIFICATION_ID, notification, 1073741824)
         } else {
             startForeground(NOTIFICATION_ID, notification)
         }

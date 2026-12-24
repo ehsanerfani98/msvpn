@@ -185,7 +185,7 @@ class ServerActivity : BaseActivity() {
         title = getString(R.string.title_server)
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
 
-        if (Build.VERSION.SDK_INT > Build.VERSION_CODES.VANILLA_ICE_CREAM) {
+        if (Build.VERSION.SDK_INT > 35) {
             if (!Utils.getDarkModeStatus(this)) {
                 WindowCompat.getInsetsController(window, window.decorView).apply {
                     isAppearanceLightStatusBars = true

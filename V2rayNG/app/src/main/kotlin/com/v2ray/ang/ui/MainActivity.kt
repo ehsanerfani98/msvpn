@@ -650,7 +650,7 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
 
 
     fun showCircle() {
-        binding.fabProgressCircle.show()
+        binding.fabProgressCircle?.show()
     }
 
     fun hideCircle() {
@@ -659,8 +659,8 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
                     .observeOn(AndroidSchedulers.mainThread())
                     .subscribe {
                         try {
-                            if (binding.fabProgressCircle.isShown) {
-                                binding.fabProgressCircle.hide()
+                            if (binding.fabProgressCircle?.isShown == true) {
+                                binding.fabProgressCircle?.hide()
                             }
                         } catch (e: Exception) {
                             Log.w(ANG_PACKAGE, e)

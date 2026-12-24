@@ -8,6 +8,7 @@ import com.v2ray.ang.gfwknocker.my_preference_storage
 class AngApplication : MultiDexApplication() {
     companion object {
         const val PREF_LAST_VERSION = "pref_last_version"
+        lateinit var application: AngApplication
     }
 
     var firstRun = false
@@ -15,6 +16,7 @@ class AngApplication : MultiDexApplication() {
 
     override fun onCreate() {
         super.onCreate()
+        application = this
 
 //        LeakCanary.install(this)
 

@@ -110,6 +110,11 @@ data class V2rayConfig(
             var portHopping: String? = null,
             var portHoppingInterval: String? = null,
             var pinSHA256: String? = null,
+            /* Wireguard noise (GFW-knocker) */
+            var wnoise: String? = null,
+            var wnoisecount: String? = null,
+            var wnoisedelay: String? = null,
+            var wpayloadsize: String? = null,
         ) {
 
             fun populateFragment(
@@ -122,7 +127,19 @@ data class V2rayConfig(
                     this.packets = packets
                     this.length = length
                     this.interval = interval
-                    this.fakehost_domain = fakehost_domain
+                    this.host1_domain = fakehost_domain
+                    this.status = when (packets) {
+                        "tlshello" -> "TLS Fragment"
+                        "fakehost" -> "FakeHost"
+                        null -> null
+                        else -> "Generic"
+                    }
+                }
+            }
+
+            fun populateMux(stat: String = "", concr: Int = 8) {
+                mux = MuxBean(enabled = stat == "ON", concurrency = concr).apply {
+                    status = stat
                 }
             }
 
@@ -143,10 +160,11 @@ data class V2rayConfig(
             }
 
             data class FragmentBean(
+                var status: String? = null,
                 var packets: String? = null,
                 var length: String? = null,
                 var interval: String? = null,
-                var fakehost_domain: String? = null
+                var host1_domain: String? = null
             )
 
             data class NoiseBean(
@@ -178,7 +196,9 @@ data class V2rayConfig(
 
             data class WireGuardBean(
                 var publicKey: String = "",
-                var endpoint: String = ""
+                var endpoint: String = "",
+                var preSharedKey: String? = null,
+                var keepAlive: Int? = null
             )
         }
 
@@ -454,8 +474,10 @@ data class V2rayConfig(
             var enabled: Boolean,
             var concurrency: Int = 8,
             var xudpConcurrency: Int = 8,
-            var xudpProxyUDP443: String = "",
-        )
+            var xudpProxyUDP443: String = ""
+        ) {
+            var status: String? = null
+        }
 
         fun getServerAddress(): String? {
             if (protocol.equals(EConfigType.VMESS.name, true)

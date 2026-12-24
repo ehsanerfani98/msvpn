@@ -40,6 +40,20 @@
         </LinearLayout>
 
 
+        <Spinner
+            android:id="@+id/spSubscriptionId"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp" />
+
+        <EditText
+            android:id="@+id/etKeyword"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="10dp"
+            android:inputType="text"
+            android:hint="@string/filter_dialog_hint" />
+
         <ListView
             android:id="@+id/filter_sub_list_view"
             android:layout_width="match_parent"

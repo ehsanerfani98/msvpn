@@ -29,10 +29,14 @@ class RoutingSettingsActivity : BaseActivity() {
         fragments.add(RoutingSettingsFragment().newInstance(AppConfig.PREF_V2RAY_ROUTING_BLOCKED))
 
         val adapter = FragmentAdapter(this, fragments)
-        binding.viewpager.adapter = adapter
+        binding.viewpager?.adapter = adapter
         //tablayout.setTabTextColors(Color.BLACK, Color.RED)
-        TabLayoutMediator(binding.tablayout, binding.viewpager) { tab, position ->
-            tab.text = titles[position]
-        }.attach()
+        val tablayout = binding.tablayout
+        val viewpager = binding.viewpager
+        if (tablayout != null && viewpager != null) {
+            TabLayoutMediator(tablayout, viewpager) { tab, position ->
+                tab.text = titles[position]
+            }.attach()
+        }
     }
 }

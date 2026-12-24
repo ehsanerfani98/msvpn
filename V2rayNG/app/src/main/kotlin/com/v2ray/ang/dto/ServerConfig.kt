@@ -71,7 +71,7 @@ data class ServerConfig(
                             protocol = configType.name.lowercase(),
                             settings = V2rayConfig.OutboundBean.OutSettingsBean(
                                 servers = listOf(V2rayConfig.OutboundBean.OutSettingsBean.ServersBean())),
-                            streamSettings = V2rayConfig.StreamSettingsBean())
+                            streamSettings = V2rayConfig.OutboundBean.StreamSettingsBean())
                     )
             }
         }

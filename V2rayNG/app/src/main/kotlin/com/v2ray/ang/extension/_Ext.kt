@@ -1,6 +1,9 @@
 package com.v2ray.ang.extension
 
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
 import android.os.Build
 import android.widget.Toast
 import com.v2ray.ang.AngApplication
@@ -15,6 +18,27 @@ import java.net.URLConnection
 
 val Context.v2RayApplication: AngApplication
     get() = applicationContext as AngApplication
+
+/**
+ * Re-registers a package-changes listener (restored from the closed-source snapshot).
+ */
+fun Context.listenForPackageChanges(callback: () -> Unit = {}): BroadcastReceiver =
+    object : BroadcastReceiver() {
+        override fun onReceive(context: Context, intent: Intent) {
+            callback()
+        }
+    }.apply {
+        registerReceiver(this, IntentFilter().apply {
+            addAction(Intent.ACTION_PACKAGE_ADDED)
+            addAction(Intent.ACTION_PACKAGE_REMOVED)
+            addDataScheme("package")
+        })
+    }
+
+/**
+ * remove white spaces (restored from the closed-source snapshot).
+ */
+fun String?.removeWhiteSpace(): String? = this?.replace(" ", "")
 
 fun Context.toast(message: Int): Toast = ToastCompat
         .makeText(this, message, Toast.LENGTH_SHORT)

@@ -860,7 +860,7 @@ object AngConfigManager {
                 EConfigType.MVLESS -> {
                     val remark = "#" + Utils.urlEncode(config.remarks)
                     val dicQuery = HashMap<String, String>()
-                    dicQuery["encryption"] = outbound.getSecurityEncryption().ifEmpty { "none" }
+                    dicQuery["encryption"] = outbound.getSecurityEncryption()?.ifEmpty { "none" } ?: "none"
                     dicQuery["security"] = streamSetting.security.ifEmpty { "none" }
                     dicQuery["type"] = streamSetting.network.ifEmpty { V2rayConfig.DEFAULT_NETWORK }
                     val query = "?" + dicQuery.toList().joinToString(
