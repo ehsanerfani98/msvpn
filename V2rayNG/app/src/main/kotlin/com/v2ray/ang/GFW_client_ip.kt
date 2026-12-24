@@ -1,4 +1,4 @@
-package com.v2ray.ang.util
+package com.v2ray.ang
 
 import java.util.Locale
 
@@ -10,7 +10,7 @@ object GFW_client_ip {
     @JvmStatic
     fun countryCodeToFlag(code: String): String {
         val c = code.trim().uppercase(Locale.ROOT)
-        if (c.length != 2 || !c.all { it in 'A'..'Z' }) return "🏳"
+        if (c.length != 2 || !c.all { it in 'A'..'Z' }) return "\uD83C\uDFF3"
         return c.map { char -> Character.toChars(0x1F1E6 + (char.code - 'A'.code)) }
             .joinToString("")
     }
