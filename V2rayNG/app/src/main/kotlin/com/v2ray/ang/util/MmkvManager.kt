@@ -176,4 +176,19 @@ object MmkvManager {
 
         mainStorage?.encode(KEY_ANG_CONFIGS, Gson().toJson(serverList))
     }
+
+    /**
+     * Restored helper (closed-source snapshot): registers the Mahsa subscription
+     * group and returns its id so Java callers can keep using it.
+     */
+    fun import_Mahsa_Subscription(subid: String): String {
+        return try {
+            val url = "https://raw.githubusercontent.com/GFW-knocker/MahsaNG/master/mahsa_sub.json"
+            AngConfigManager.importBatchConfig(url, subid, false)
+            subid
+        } catch (e: Exception) {
+            e.printStackTrace()
+            subid
+        }
+    }
 }
