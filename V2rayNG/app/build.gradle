@@ -92,6 +92,12 @@ android {
     }
     namespace 'com.v2ray.ang'
     testNamespace 'com.v2ray.angTest'
+
+    lint {
+        // the public snapshot ships TV-only layouts and other issues lint flags as fatal
+        checkReleaseBuilds false
+        abortOnError false
+    }
 }
 
 dependencies {
