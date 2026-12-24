@@ -26,17 +26,17 @@ import android.content.pm.ResolveInfo
 import android.graphics.drawable.Drawable
 import android.os.Build
 import com.v2ray.ang.AngApplication
-import com.v2ray.ang.plugin.PluginManager.loadString
+import com.v2ray.ang.plugin.loadString
 
 abstract class ResolvedPlugin(protected val resolveInfo: ResolveInfo) : Plugin() {
     protected abstract val componentInfo: ComponentInfo
 
     override val id by lazy { componentInfo.loadString(PluginContract.METADATA_KEY_ID)!! }
     override val version by lazy {
-        AngApplication.application.getPackageInfo(componentInfo.packageName, 0).versionCode
+        AngApplication.application.packageManager.getPackageInfo(componentInfo.packageName, 0).versionCode
     }
     override val versionName: String by lazy {
-        AngApplication.application.getPackageInfo(componentInfo.packageName, 0).versionName!!
+        AngApplication.application.packageManager.getPackageInfo(componentInfo.packageName, 0).versionName!!
     }
     override val label: CharSequence get() = resolveInfo.loadLabel(AngApplication.application.packageManager)
     override val icon: Drawable get() = resolveInfo.loadIcon(AngApplication.application.packageManager)

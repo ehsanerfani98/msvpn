@@ -209,11 +209,12 @@ object PluginManager {
         return File(pluginDir, pluginId).absolutePath
     }
 
-    fun ComponentInfo.loadString(key: String) = when (val value = metaData.get(key)) {
-        is String -> value
-        is Int -> AngApplication.application.packageManager.getResourcesForApplication(applicationInfo)
-            .getString(value)
-        null -> null
-        else -> error("meta-data $key has invalid type ${value.javaClass}")
-    }
+}
+
+fun ComponentInfo.loadString(key: String) = when (val value = metaData.get(key)) {
+    is String -> value
+    is Int -> AngApplication.application.packageManager.getResourcesForApplication(applicationInfo)
+        .getString(value)
+    null -> null
+    else -> error("meta-data $key has invalid type ${value.javaClass}")
 }
