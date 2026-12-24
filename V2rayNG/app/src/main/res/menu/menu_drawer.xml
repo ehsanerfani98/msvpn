@@ -116,6 +116,16 @@
             android:title="@string/title_settings" />
 
         <item
+            android:id="@+id/feedback"
+            android:icon="@drawable/ic_share_black_24dp"
+            android:title="@string/title_pref_feedback" />
+
+        <item
+            android:id="@+id/promotion"
+            android:icon="@drawable/donate"
+            android:title="@string/title_pref_promotion" />
+
+        <item
             android:id="@+id/user_asset_setting"
             android:icon="@drawable/ic_geo_assets"
             android:title="@string/title_user_asset_setting" />

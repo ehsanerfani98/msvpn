@@ -87,4 +87,25 @@ object AppConfig {
     const val MSG_MEASURE_CONFIG = 7
     const val MSG_MEASURE_CONFIG_SUCCESS = 71
     const val MSG_MEASURE_CONFIG_CANCEL = 72
+
+    const val PROTOCOL_HTTPS: String = "https://"
+    const val PROTOCOL_HTTP: String = "http://"
+
+    const val PREF_UI_MODE_NIGHT = "pref_ui_mode_night"
+
+    const val DelayTestUrl = "https://www.gstatic.com/generate_204"
+    const val DelayTestUrl2 = "https://www.google.com/generate_204"
+
+    const val PSIPHON_SOCKS = "10860"
+    const val PSIPHON_HTTP = "10861"
+
+    /* Wireguard */
+    const val WIREGUARD_LOCAL_ADDRESS_V4 = "172.16.0.2/32"
+    const val WIREGUARD_LOCAL_ADDRESS_V6 = "2606:4700:110:8f81:d551:a0:532e:a2b3/128"
+    const val WIREGUARD_LOCAL_MTU = "1280"
+    const val WIREGUARD_keep_alive = "5"
+    const val WIREGUARD_wnoise = "quic"
+    const val WIREGUARD_wnoisecount = "15"
+    const val WIREGUARD_wnoisedelay = "1-2"
+    const val WIREGUARD_wpayloadsize = "5-10"
 }

@@ -210,14 +210,23 @@
         <item>二维码</item>
         <item>导出至剪贴板</item>
         <item>导出完整配置至剪贴板</item>
+        <item>通过其他应用分享</item>
+        <item>分享二维码图片</item>
     </string-array>
 
     <string-array name="share_sub_method">
         <item>二维码</item>
         <item>导出至剪贴板</item>
+        <item>通过其他应用分享</item>
     </string-array>
 
-    share_method
+    <string name="title_share_proxy">分享代理</string>
+    <string name="share_config_title">分享代理配置</string>
+    <string name="share_qr_code">分享二维码图片</string>
+    <string name="export_all_title">导出所有配置</string>
+    <string name="export_all_copy">复制到剪贴板</string>
+    <string name="export_all_share">通过其他应用分享</string>
+
     <string-array name="routing_tag">
         <item>代理的网址或IP</item>
         <item>直连的网址或IP</item>

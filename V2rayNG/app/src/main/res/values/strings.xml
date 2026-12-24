@@ -401,12 +401,22 @@
         <item>QRcode</item>
         <item>Export to clipboard</item>
         <item>Export full configuration to clipboard</item>
+        <item>Share with other apps</item>
+        <item>Share QR code image</item>
     </string-array>
 
     <string-array name="share_sub_method">
         <item>QRcode</item>
         <item>Export to clipboard</item>
+        <item>Share with other apps</item>
     </string-array>
+
+    <string name="title_share_proxy">Share proxy</string>
+    <string name="share_config_title">Share proxy config</string>
+    <string name="share_qr_code">Share QR code image</string>
+    <string name="export_all_title">Export all configs</string>
+    <string name="export_all_copy">Copy to clipboard</string>
+    <string name="export_all_share">Share with other apps</string>
 
     <string-array name="routing_tag">
         <item>proxy URL or IP</item>

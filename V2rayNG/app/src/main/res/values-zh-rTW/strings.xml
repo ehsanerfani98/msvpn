@@ -208,12 +208,22 @@
         <item>QR Code</item>
         <item>匯出至剪貼簿</item>
         <item>匯出完整組態至剪貼簿</item>
+        <item>透過其他應用程式分享</item>
+        <item>分享 QR Code 圖片</item>
     </string-array>
 
     <string-array name="share_sub_method">
         <item>QR Code</item>
         <item>匯出至剪貼簿</item>
+        <item>透過其他應用程式分享</item>
     </string-array>
+
+    <string name="title_share_proxy">分享代理</string>
+    <string name="share_config_title">分享代理組態</string>
+    <string name="share_qr_code">分享 QR Code 圖片</string>
+    <string name="export_all_title">匯出所有組態</string>
+    <string name="export_all_copy">複製到剪貼簿</string>
+    <string name="export_all_share">透過其他應用程式分享</string>
 
     <string-array name="routing_tag">
         <item>Proxy URL 或 IP</item>

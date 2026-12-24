@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- ids referenced by ServerActivity but not present in any layout of the
+         public snapshot (ECH fields are only shown in the closed-source layout). -->
+    <item type="id" name="l_ech" />
+    <item type="id" name="et_echServerKeys" />
+    <item type="id" name="et_echForceQuery" />
+</resources>

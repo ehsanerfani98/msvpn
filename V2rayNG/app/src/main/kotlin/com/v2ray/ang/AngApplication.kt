@@ -3,6 +3,7 @@ package com.v2ray.ang
 import androidx.multidex.MultiDexApplication
 import androidx.preference.PreferenceManager
 import com.tencent.mmkv.MMKV
+import com.v2ray.ang.gfwknocker.my_preference_storage
 
 class AngApplication : MultiDexApplication() {
     companion object {
@@ -24,5 +25,6 @@ class AngApplication : MultiDexApplication() {
 
         //Logger.init().logLevel(if (BuildConfig.DEBUG) LogLevel.FULL else LogLevel.NONE)
         MMKV.initialize(this)
+        my_preference_storage.setAppContext(this)
     }
 }

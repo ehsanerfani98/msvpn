@@ -18,6 +18,7 @@ import com.v2ray.ang.extension.toast
 import com.v2ray.ang.util.AngConfigManager
 import com.v2ray.ang.util.MmkvManager
 import com.v2ray.ang.util.QRCodeDecoder
+import com.v2ray.ang.util.ShareUtil
 import com.v2ray.ang.util.Utils
 
 class SubSettingRecyclerAdapter(val activity: SubSettingActivity) :
@@ -78,6 +79,12 @@ class SubSettingRecyclerAdapter(val activity: SubSettingActivity) :
 
                                 1 -> {
                                     Utils.setClipboard(mActivity, subItem.url)
+                                }
+
+                                2 -> {
+                                    ShareUtil.shareText(
+                                        mActivity, subItem.url, mActivity.getString(R.string.share_config_title)
+                                    )
                                 }
 
                                 else -> mActivity.toast("else")

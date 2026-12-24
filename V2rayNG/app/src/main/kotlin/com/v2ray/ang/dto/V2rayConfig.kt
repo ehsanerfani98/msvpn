@@ -106,7 +106,25 @@ data class V2rayConfig(
             var reserved: List<Int>? = null,
             var mtu: Int? = null,
             var obfsPassword: String? = null,
+            /* Hysteria2 */
+            var portHopping: String? = null,
+            var portHoppingInterval: String? = null,
+            var pinSHA256: String? = null,
         ) {
+
+            fun populateFragment(
+                packets: String? = null,
+                length: String? = null,
+                interval: String? = null,
+                fakehost_domain: String? = null
+            ) {
+                fragment = FragmentBean().apply {
+                    this.packets = packets
+                    this.length = length
+                    this.interval = interval
+                    this.fakehost_domain = fakehost_domain
+                }
+            }
 
             data class VnextBean(
                 var address: String = "",
@@ -127,7 +145,8 @@ data class V2rayConfig(
             data class FragmentBean(
                 var packets: String? = null,
                 var length: String? = null,
-                var interval: String? = null
+                var interval: String? = null,
+                var fakehost_domain: String? = null
             )
 
             data class NoiseBean(
@@ -276,7 +295,11 @@ data class V2rayConfig(
                 val show: Boolean = false,
                 var publicKey: String? = null,
                 var shortId: String? = null,
-                var spiderX: String? = null
+                var spiderX: String? = null,
+                // ECH settings
+                var echConfigList: String? = null,
+                var echServerKeys: String? = null,
+                var echForceQuery: String? = null
             )
 
             data class QuicSettingBean(
@@ -401,7 +424,8 @@ data class V2rayConfig(
 
             fun populateTlsSettings(
                 streamSecurity: String, allowInsecure: Boolean, sni: String, fingerprint: String?, alpns: String?,
-                publicKey: String?, shortId: String?, spiderX: String?
+                publicKey: String?, shortId: String?, spiderX: String?,
+                echConfigList: String? = null, echServerKeys: String? = null, echForceQuery: String? = null
             ) {
                 security = streamSecurity
                 val tlsSetting = TlsSettingsBean(
@@ -411,7 +435,10 @@ data class V2rayConfig(
                     alpn = if (alpns.isNullOrEmpty()) null else alpns.split(",").map { it.trim() }.filter { it.isNotEmpty() },
                     publicKey = publicKey,
                     shortId = shortId,
-                    spiderX = spiderX
+                    spiderX = spiderX,
+                    echConfigList = echConfigList,
+                    echServerKeys = echServerKeys,
+                    echForceQuery = echForceQuery
                 )
                 if (security == TLS) {
                     tlsSettings = tlsSetting

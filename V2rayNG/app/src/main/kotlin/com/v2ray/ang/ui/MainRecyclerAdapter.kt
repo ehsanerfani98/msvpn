@@ -24,6 +24,7 @@ import com.v2ray.ang.helper.ItemTouchHelperViewHolder
 import com.v2ray.ang.service.V2RayServiceManager
 import com.v2ray.ang.util.AngConfigManager
 import com.v2ray.ang.util.MmkvManager
+import com.v2ray.ang.util.ShareUtil
 import com.v2ray.ang.util.Utils
 import rx.Observable
 import rx.android.schedulers.AndroidSchedulers
@@ -34,6 +35,13 @@ class MainRecyclerAdapter(val activity: MainActivity) : RecyclerView.Adapter<Mai
     companion object {
         private const val VIEW_TYPE_ITEM = 1
         private const val VIEW_TYPE_FOOTER = 2
+
+        // indices of R.array.share_method
+        private const val IDX_SHARE_QR = 0
+        private const val IDX_SHARE_COPY_URL = 1
+        private const val IDX_SHARE_COPY_FULL = 2
+        private const val IDX_SHARE_APPS = 3
+        private const val IDX_SHARE_QR_IMAGE = 4
     }
 
     private var mActivity: MainActivity = activity
@@ -83,11 +91,10 @@ class MainRecyclerAdapter(val activity: MainActivity) : RecyclerView.Adapter<Mai
                 holder.itemMainBinding.tvSubscription.text = sub.remarks
             }
 
-            var shareOptions = share_method.asList()
+            val isCustom = config.configType == EConfigType.CUSTOM
             when (config.configType) {
                 EConfigType.CUSTOM -> {
                     holder.itemMainBinding.tvType.text = mActivity.getString(R.string.server_customize_config)
-                    shareOptions = shareOptions.takeLast(1)
                 }
                 EConfigType.VLESS -> {
                     holder.itemMainBinding.tvType.text = config.configType.name
@@ -99,32 +106,7 @@ class MainRecyclerAdapter(val activity: MainActivity) : RecyclerView.Adapter<Mai
             holder.itemMainBinding.tvStatistics.text = "${outbound?.getServerAddress()} : ${outbound?.getServerPort()}"
 
             holder.itemMainBinding.layoutShare.setOnClickListener {
-                AlertDialog.Builder(mActivity).setItems(shareOptions.toTypedArray()) { _, i ->
-                    try {
-                        when (i) {
-                            0 -> {
-                                if (config.configType == EConfigType.CUSTOM) {
-                                    shareFullContent(guid)
-                                } else {
-                                    val ivBinding = ItemQrcodeBinding.inflate(LayoutInflater.from(mActivity))
-                                    ivBinding.ivQcode.setImageBitmap(AngConfigManager.share2QRCode(guid))
-                                    AlertDialog.Builder(mActivity).setView(ivBinding.root).show()
-                                }
-                            }
-                            1 -> {
-                                if (AngConfigManager.share2Clipboard(mActivity, guid) == 0) {
-                                    mActivity.toast(R.string.toast_success)
-                                } else {
-                                    mActivity.toast(R.string.toast_failure)
-                                }
-                            }
-                            2 -> shareFullContent(guid)
-                            else -> mActivity.toast("else")
-                        }
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
-                }.show()
+                showShareDialog(guid)
             }
 
             holder.itemMainBinding.layoutEdit.setOnClickListener {
@@ -183,10 +165,102 @@ class MainRecyclerAdapter(val activity: MainActivity) : RecyclerView.Adapter<Mai
         }
     }
 
-    private fun shareFullContent(guid: String) {
+    /**
+     * Show the proxy sharing options for one config:
+     * QR code, copy link, copy full config, share through other apps, share QR image.
+     */
+    fun showShareDialog(guid: String) {
+        val config = mActivity.mainViewModel.serversCache.firstOrNull { it.guid == guid }?.config
+            ?: MmkvManager.decodeServerConfig(guid)
+            ?: return
+        val isCustom = config.configType == EConfigType.CUSTOM
+
+        val labels = mutableListOf<String>()
+        val actions = mutableListOf<() -> Unit>()
+
+        if (!isCustom) {
+            labels += share_method[IDX_SHARE_QR]
+            actions += { showQrCodeDialog(guid) }
+
+            labels += share_method[IDX_SHARE_COPY_URL]
+            actions += { copyShareUrl(guid) }
+        }
+
+        labels += share_method[IDX_SHARE_COPY_FULL]
+        actions += { copyFullConfig(guid) }
+
+        labels += share_method[IDX_SHARE_APPS]
+        actions += { shareViaApps(guid, isCustom) }
+
+        if (!isCustom) {
+            labels += share_method[IDX_SHARE_QR_IMAGE]
+            actions += { shareQrImage(guid) }
+        }
+
+        AlertDialog.Builder(mActivity)
+            .setItems(labels.toTypedArray()) { _, i ->
+                try {
+                    actions[i].invoke()
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                }
+            }
+            .show()
+    }
+
+    private fun showQrCodeDialog(guid: String) {
+        val bitmap = AngConfigManager.share2QRCode(guid)
+        if (bitmap == null) {
+            mActivity.toast(R.string.toast_failure)
+            return
+        }
+        val ivBinding = ItemQrcodeBinding.inflate(LayoutInflater.from(mActivity))
+        ivBinding.ivQcode.setImageBitmap(bitmap)
+        AlertDialog.Builder(mActivity).setView(ivBinding.root).show()
+    }
+
+    private fun copyShareUrl(guid: String) {
+        if (AngConfigManager.share2Clipboard(mActivity, guid) == 0) {
+            mActivity.toast(R.string.toast_success)
+        } else {
+            mActivity.toast(R.string.toast_failure)
+        }
+    }
+
+    private fun copyFullConfig(guid: String) {
         if (AngConfigManager.shareFullContent2Clipboard(mActivity, guid) == 0) {
             mActivity.toast(R.string.toast_success)
         } else {
+            mActivity.toast(R.string.toast_failure)
+        }
+    }
+
+    private fun shareViaApps(guid: String, isCustom: Boolean) {
+        val content = if (isCustom) {
+            AngConfigManager.getFullConfigContent(mActivity, guid)
+        } else {
+            AngConfigManager.getShareUrl(guid)
+        }
+        if (content.isNullOrBlank()) {
+            mActivity.toast(R.string.toast_failure)
+            return
+        }
+        if (!ShareUtil.shareText(mActivity, content, mActivity.getString(R.string.share_config_title))) {
+            mActivity.toast(R.string.toast_failure)
+        }
+    }
+
+    private fun shareQrImage(guid: String) {
+        val bitmap = AngConfigManager.share2QRCode(guid)
+        if (bitmap == null) {
+            mActivity.toast(R.string.toast_failure)
+            return
+        }
+        val safeName = "msvpn_qr_" + guid.replace(Regex("[^A-Za-z0-9_-]"), "_").take(32) + ".png"
+        val shared = ShareUtil.shareImage(
+            mActivity, bitmap, safeName, mActivity.getString(R.string.share_qr_code)
+        )
+        if (!shared) {
             mActivity.toast(R.string.toast_failure)
         }
     }

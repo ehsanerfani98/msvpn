@@ -22,6 +22,7 @@
 - HTTP & WS fake Host
 - Rotating Configs
 - Random Subdomain
+- Share proxy configs with other apps or as a QR code image
 - & much more ...
 
 # build from source

@@ -7,7 +7,10 @@ enum class EConfigType(val value: Int, val protocolScheme: String) {
     SOCKS(4, "socks://"),
     VLESS(5, "vless://"),
     TROJAN(6, "trojan://"),
-    WIREGUARD(7, "wireguard://");
+    WIREGUARD(7, "wireguard://"),
+    MVLESS(8, "mvless://"),
+    HYSTERIA2(9, "hysteria2://"),
+    HTTP(10, "http://");
 
     companion object {
         fun fromInt(value: Int) = values().firstOrNull { it.value == value }

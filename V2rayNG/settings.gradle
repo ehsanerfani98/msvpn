@@ -10,6 +10,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // mirror of the retired JCenter repository (rxpermissions 0.9.4 is no longer served by jcenter.bintray.com)
+        maven { url = uri("https://maven.aliyun.com/repository/jcenter") }
         jcenter()
         maven { url = uri("https://jitpack.io") }
     }

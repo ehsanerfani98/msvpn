@@ -856,6 +856,48 @@ object AngConfigManager {
                     )
                     url + query + remark
                 }
+
+                EConfigType.MVLESS -> {
+                    val remark = "#" + Utils.urlEncode(config.remarks)
+                    val dicQuery = HashMap<String, String>()
+                    dicQuery["encryption"] = outbound.getSecurityEncryption().ifEmpty { "none" }
+                    dicQuery["security"] = streamSetting.security.ifEmpty { "none" }
+                    dicQuery["type"] = streamSetting.network.ifEmpty { V2rayConfig.DEFAULT_NETWORK }
+                    val query = "?" + dicQuery.toList().joinToString(
+                        separator = "&",
+                        transform = { it.first + "=" + it.second })
+                    val url = String.format(
+                        "%s@%s:%s",
+                        outbound.getPassword(),
+                        Utils.getIpv6Address(outbound.getServerAddress()!!),
+                        outbound.getServerPort()
+                    )
+                    url + query + remark
+                }
+
+                EConfigType.HYSTERIA2 -> {
+                    val remark = "#" + Utils.urlEncode(config.remarks)
+                    val url = String.format(
+                        "%s@%s:%s",
+                        outbound.getPassword(),
+                        Utils.getIpv6Address(outbound.getServerAddress()!!),
+                        outbound.getServerPort()
+                    )
+                    url + remark
+                }
+
+                EConfigType.HTTP -> {
+                    val remark = "#" + Utils.urlEncode(config.remarks)
+                    val user = outbound.settings?.servers?.get(0)?.users?.get(0)?.user
+                    val pw = if (user != null) "$user:${outbound.getPassword()}" else ":"
+                    val url = String.format(
+                        "%s@%s:%s",
+                        Utils.encode(pw),
+                        Utils.getIpv6Address(outbound.getServerAddress()!!),
+                        outbound.getServerPort()
+                    )
+                    url + remark
+                }
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -887,6 +929,27 @@ object AngConfigManager {
      */
     fun shareNonCustomConfigsToClipboard(context: Context, serverList: List<String>): Int {
         try {
+            val sb = getShareUrls(serverList)
+            if (sb.isNotEmpty()) {
+                Utils.setClipboard(context, sb)
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+            return -1
+        }
+        return 0
+    }
+
+    /**
+     * share URL of a single config (empty when the config cannot be exported)
+     */
+    fun getShareUrl(guid: String): String = shareConfig(guid)
+
+    /**
+     * newline separated share URLs of a list of configs
+     */
+    fun getShareUrls(serverList: List<String>): String {
+        return try {
             val sb = StringBuilder()
             for (guid in serverList) {
                 val url = shareConfig(guid)
@@ -896,14 +959,24 @@ object AngConfigManager {
                 sb.append(url)
                 sb.appendLine()
             }
-            if (sb.count() > 0) {
-                Utils.setClipboard(context, sb.toString())
-            }
+            sb.toString()
         } catch (e: Exception) {
             e.printStackTrace()
-            return -1
+            ""
         }
-        return 0
+    }
+
+    /**
+     * full config content (custom configs) used to share through other apps
+     */
+    fun getFullConfigContent(context: Context, guid: String): String? {
+        return try {
+            val result = V2rayConfigUtil.getV2rayConfig(context, guid)
+            if (result.status) result.content else null
+        } catch (e: Exception) {
+            e.printStackTrace()
+            null
+        }
     }
 
     /**

@@ -274,12 +274,40 @@ class MainActivity : BaseActivity(), NavigationView.OnNavigationItemSelectedList
             true
         }
 
-        R.id.export_all -> {
-            if (AngConfigManager.shareNonCustomConfigsToClipboard(this, mainViewModel.serverList) == 0) {
-                toast(R.string.toast_success)
+        R.id.share_proxy -> {
+            val guid = mainStorage?.decodeString(MmkvManager.KEY_SELECTED_SERVER)
+            if (guid.isNullOrBlank()) {
+                toast(R.string.toast_none_data)
             } else {
-                toast(R.string.toast_failure)
+                adapter.showShareDialog(guid)
             }
+            true
+        }
+
+        R.id.export_all -> {
+            val options = arrayOf(
+                getString(R.string.export_all_copy),
+                getString(R.string.export_all_share)
+            )
+            AlertDialog.Builder(this)
+                .setTitle(R.string.export_all_title)
+                .setItems(options) { _, which ->
+                    val content = AngConfigManager.getShareUrls(mainViewModel.serverList)
+                    if (content.isBlank()) {
+                        toast(R.string.toast_none_data)
+                        return@setItems
+                    }
+                    when (which) {
+                        0 -> {
+                            Utils.setClipboard(this, content)
+                            toast(R.string.toast_success)
+                        }
+                        else -> ShareUtil.shareText(
+                            this, content, getString(R.string.export_all_title)
+                        )
+                    }
+                }
+                .show()
             true
         }
 

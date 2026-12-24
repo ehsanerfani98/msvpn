@@ -536,6 +536,22 @@ object Utils {
     }
 
 
+    fun validate_port(port: Int): Int {
+        return if (port in 1..65535) port else 443
+    }
+
+
+    fun fragment_param_check(input: String): Boolean {
+        try {
+            if (input.isBlank()) return false
+            // accept a single number or a "low-high" range, e.g. "10-20"
+            return check_integer_or_range(input.trim(), 0, 65535)
+        } catch (e: Exception) {
+            return false
+        }
+    }
+
+
 
     private fun removeKeepAliveByRegex(mystr: String): String {
         val keepAliveRegex = "\"keepAlive\"\\s*:\\s*\\d+\\s*,?".toRegex(RegexOption.IGNORE_CASE)

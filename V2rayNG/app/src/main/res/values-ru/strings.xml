@@ -219,12 +219,22 @@
         <item>QR-код</item>
         <item>Экспорт в буфер обмена</item>
         <item>Экспорт всего профиля в буфер обмена</item>
+        <item>Поделиться через приложения</item>
+        <item>Поделиться изображением QR-кода</item>
     </string-array>
 
     <string-array name="share_sub_method">
         <item>QR-код</item>
         <item>Экспорт в буфер обмена</item>
+        <item>Поделиться через приложения</item>
     </string-array>
+
+    <string name="title_share_proxy">Поделиться прокси</string>
+    <string name="share_config_title">Поделиться конфигурацией прокси</string>
+    <string name="share_qr_code">Поделиться изображением QR-кода</string>
+    <string name="export_all_title">Экспорт всех конфигураций</string>
+    <string name="export_all_copy">Копировать в буфер обмена</string>
+    <string name="export_all_share">Поделиться через приложения</string>
 
     <string-array name="routing_tag">
         <item>Проксируемые</item>

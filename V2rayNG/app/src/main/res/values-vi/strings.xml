@@ -208,12 +208,22 @@
         <item>Xuất ra mã QR (Chụp màn hình để lưu)</item>
         <item>Sao chép cấu hình này</item>
         <item>Sao chép thành cấu hình tùy chỉnh</item>
+        <item>Chia sẻ qua ứng dụng khác</item>
+        <item>Chia sẻ ảnh mã QR</item>
     </string-array>
 
     <string-array name="share_sub_method">
         <item>Xuất ra mã QR (Chụp màn hình để lưu)</item>
         <item>Sao chép cấu hình này</item>
+        <item>Chia sẻ qua ứng dụng khác</item>
     </string-array>
+
+    <string name="title_share_proxy">Chia sẻ proxy</string>
+    <string name="share_config_title">Chia sẻ cấu hình proxy</string>
+    <string name="share_qr_code">Chia sẻ ảnh mã QR</string>
+    <string name="export_all_title">Xuất tất cả cấu hình</string>
+    <string name="export_all_copy">Sao chép vào bộ nhớ tạm</string>
+    <string name="export_all_share">Chia sẻ qua ứng dụng khác</string>
 
     <string-array name="routing_tag">
         <item>Proxy URL hoặc IP</item>

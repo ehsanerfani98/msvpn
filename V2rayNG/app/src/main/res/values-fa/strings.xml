@@ -220,12 +220,22 @@
         <item>QRcode</item>
         <item>خروجی گرفتن در کلیپ‌بورد</item>
         <item>خروجی گرفتن پیکربندی کامل در کلیپ‌بورد</item>
+        <item>اشتراک‌گذاری با برنامه‌های دیگر</item>
+        <item>اشتراک‌گذاری تصویر QR</item>
     </string-array>
 
     <string-array name="share_sub_method">
         <item>QRcode</item>
         <item>خروجی گرفتن در کلیپ‌بورد</item>
+        <item>اشتراک‌گذاری با برنامه‌های دیگر</item>
     </string-array>
+
+    <string name="title_share_proxy">اشتراک‌گذاری پروکسی</string>
+    <string name="share_config_title">اشتراک‌گذاری پروکسی</string>
+    <string name="share_qr_code">اشتراک‌گذاری تصویر QR</string>
+    <string name="export_all_title">خروجی گرفتن از همه کانفیگ‌ها</string>
+    <string name="export_all_copy">کپی در کلیپ‌بورد</string>
+    <string name="export_all_share">اشتراک‌گذاری با برنامه‌های دیگر</string>
 
     <string-array name="routing_tag">
         <item>نشانی اینترنتی یا آی‌پی پروکسی</item>
