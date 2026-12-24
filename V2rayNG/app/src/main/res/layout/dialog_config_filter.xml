@@ -53,6 +53,14 @@
                 android:textSize="12sp"
                 android:textStyle="bold" />
 
+            <Spinner
+                android:id="@+id/spSubscriptionId"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="@drawable/bg_dns_log_strip"
+                android:padding="10dp" />
+
             <LinearLayout
                 android:id="@+id/boxGroup"
                 android:layout_width="match_parent"
@@ -132,7 +140,7 @@
                 android:padding="10dp">
 
                 <com.v2ray.ang.util.SafeAppCompatEditText
-                    android:id="@+id/et_keyword"
+                    android:id="@+id/etKeyword"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:background="@null"

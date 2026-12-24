@@ -83,6 +83,12 @@ data class V2rayConfig(
         var mux: MuxBean? = MuxBean(false)
     ) {
 
+            fun populateMux(stat: String = "", concr: Int = 8) {
+                mux = MuxBean(enabled = stat == "ON", concurrency = concr).apply {
+                    status = stat
+                }
+            }
+
         data class OutSettingsBean(
             var vnext: List<VnextBean>? = null,
             var fragment: FragmentBean? = null,
@@ -137,11 +143,6 @@ data class V2rayConfig(
                 }
             }
 
-            fun populateMux(stat: String = "", concr: Int = 8) {
-                mux = MuxBean(enabled = stat == "ON", concurrency = concr).apply {
-                    status = stat
-                }
-            }
 
             data class VnextBean(
                 var address: String = "",

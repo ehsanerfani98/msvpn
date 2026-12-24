@@ -1,6 +1,7 @@
 package com.v2ray.ang.ui
 
 import android.os.Bundle
+import android.widget.EditText
 import android.text.TextUtils
 import android.view.Menu
 import android.view.MenuItem
@@ -52,7 +53,7 @@ class ServerCustomConfigActivity : BaseActivity() {
      * bingding seleced server config
      */
     private fun bindingServer(config: ServerConfig): Boolean {
-        binding.etRemarks?.text = Utils.getEditable(config.remarks)
+        (binding.etRemarks as? EditText)?.text = Utils.getEditable(config.remarks)
         val raw = serverRawStorage?.decodeString(editGuid)
         if (raw.isNullOrBlank()) {
             binding.editor?.setTextContent(Utils.getEditable(config.fullConfig?.toPrettyPrinting().orEmpty()))
@@ -66,7 +67,7 @@ class ServerCustomConfigActivity : BaseActivity() {
      * clear or init server config
      */
     private fun clearServer(): Boolean {
-        binding.etRemarks?.text = null
+        (binding.etRemarks as? EditText)?.text = null
         return true
     }
 
@@ -74,7 +75,7 @@ class ServerCustomConfigActivity : BaseActivity() {
      * save server config
      */
     private fun saveServer(): Boolean {
-        if (TextUtils.isEmpty(binding.etRemarks?.text.toString())) {
+        if (TextUtils.isEmpty((binding.etRemarks as? EditText)?.text?.toString())) {
             toast(R.string.server_lab_remarks)
             return false
         }
@@ -88,7 +89,7 @@ class ServerCustomConfigActivity : BaseActivity() {
         }
 
         val config = MmkvManager.decodeServerConfig(editGuid) ?: ServerConfig.create(EConfigType.CUSTOM)
-        config.remarks = binding.etRemarks?.text.toString().trim()
+        config.remarks = (binding.etRemarks as? EditText)?.text?.toString()?.trim() ?: ""
         config.fullConfig = v2rayConfig
 
         MmkvManager.encodeServerConfig(editGuid, config)

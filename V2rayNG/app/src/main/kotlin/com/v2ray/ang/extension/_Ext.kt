@@ -38,7 +38,7 @@ fun Context.listenForPackageChanges(callback: () -> Unit = {}): BroadcastReceive
 /**
  * remove white spaces (restored from the closed-source snapshot).
  */
-fun String?.removeWhiteSpace(): String? = this?.replace(" ", "")
+fun String?.removeWhiteSpace(): String = this?.replace(" ", "") ?: ""
 
 fun Context.toast(message: Int): Toast = ToastCompat
         .makeText(this, message, Toast.LENGTH_SHORT)
