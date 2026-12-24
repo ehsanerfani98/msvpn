@@ -14,4 +14,5 @@
     <dimen name="nav_header_vertical_spacing">8dp</dimen>
     <dimen name="nav_header_height">190dp</dimen>
     <dimen name="fab_margin">16dp</dimen>
+    <item name="highlight_alpha_material_colored" type="dimen" format="float">0.2</item>
 </resources>

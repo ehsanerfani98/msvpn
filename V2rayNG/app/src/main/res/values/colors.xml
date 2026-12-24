@@ -70,4 +70,34 @@
     <color name="donor_grad_start">#f97910</color>
     <color name="donor_stroke">#f97910</color>
 
+    <color name="ads_link_text">#2196F3</color>
+    <color name="card_border">#DCDCDC</color>
+    <color name="colorBgBlack">#161616</color>
+    <color name="colorBlackText">#000000</color>
+    <color name="colorWhiteFull">#FFFFFF</color>
+    <color name="color_btn_light_blue2">#E1F1FF</color>
+    <color name="color_field_error">#F44336</color>
+    <color name="donor_divider">#E0E0E0</color>
+    <color name="donor_label">#808080</color>
+    <color name="donor_link">#2196F3</color>
+    <color name="empty_desc_text">#808080</color>
+    <color name="empty_title_text">#000000</color>
+    <color name="fab_orange_dark">#C26401</color>
+    <color name="green_600">#43A047</color>
+    <color name="log_warning">#FFA000</color>
+    <color name="ping_failed">#FF0099</color>
+    <color name="ping_ok">#009966</color>
+    <color name="pref_text_primary">#000000</color>
+    <color name="primary_button_text">#FFFFFF</color>
+    <color name="progress_track">#DCDCDC</color>
+    <color name="psiphon_divider">#E0E0E0</color>
+    <color name="red">#F44336</color>
+    <color name="red_color">#F44336</color>
+    <color name="snackbar_subtitle_text">#CCCCCC</color>
+    <color name="snackbar_success">#43A047</color>
+    <color name="snackbar_surface">#323232</color>
+    <color name="snackbar_title_text">#FFFFFF</color>
+    <color name="text_hint">#808080</color>
+    <color name="text_primary">#000000</color>
+    <color name="white">#FFFFFF</color>
 </resources>

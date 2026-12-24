@@ -232,4 +232,53 @@
         <item>reply</item>
         <item>reply_all</item>
     </string-array>
+    <string-array name="dnstt_permit">
+        <item>all</item>
+    </string-array>
+    <string-array name="dnstt_protocol">
+        <item>udp</item>
+        <item>tls</item>
+    </string-array>
+    <string-array name="masque_domain_strategy">
+        <item></item>
+        <item>UseIP</item>
+        <item>UseIPv4</item>
+        <item>UseIPv6</item>
+    </string-array>
+    <string-array name="masque_gen_allow_insecure">
+        <item>false</item>
+        <item>true</item>
+    </string-array>
+    <string-array name="masque_transport">
+        <item>wg</item>
+        <item>http3</item>
+    </string-array>
+    <string-array name="masterdns_encryption_method">
+        <item>none</item>
+        <item>tls</item>
+        <item>https</item>
+    </string-array>
+    <string-array name="psiphon_aggressive_list">
+        <item>OFF</item>
+        <item>ON</item>
+    </string-array>
+    <string-array name="psiphon_cdn_type_list">
+        <item>none</item>
+        <item>cloudflare</item>
+    </string-array>
+    <string-array name="psiphon_country_list">
+        <item>Auto</item>
+        <item>US</item>
+        <item>DE</item>
+        <item>NL</item>
+        <item>GB</item>
+        <item>CA</item>
+        <item>TR</item>
+    </string-array>
+    <string-array name="psiphon_protocol_list">
+        <item>auto</item>
+        <item>PSH</item>
+        <item>SOCKS</item>
+        <item>GOOGLE</item>
+    </string-array>
 </resources>

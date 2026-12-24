@@ -69,5 +69,15 @@
         <item name="android:textColorSecondary">@color/colorText</item>
     </style>
 
+    <!-- restored styles (missing in the public snapshot) -->
+    <style name="Button" parent="Widget.AppCompat.Button" />
+    <style name="Button.Default" parent="Widget.AppCompat.Button.Colored" />
+    <style name="CustomIconButton" parent="Widget.AppCompat.Button.Borderless" />
+    <style name="SectionLabel" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">true</item>
+    </style>
+    <style name="ThemeOverlay.Tv.ToolbarButtons" parent="ThemeOverlay.AppCompat.DayNight" />
+
 
 </resources>
