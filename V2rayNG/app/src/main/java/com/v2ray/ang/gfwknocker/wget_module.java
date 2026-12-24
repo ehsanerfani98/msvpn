@@ -9,6 +9,11 @@ import com.v2ray.ang.util.Utils;
 public class wget_module {
 
     public static String auto_routed_fetch_remote_text(String url) {
-        return Utils.INSTANCE.getUrlContentWithCustomUserAgent(url);
+        try {
+            return Utils.INSTANCE.getUrlContentWithCustomUserAgent(url);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "";
+        }
     }
 }
