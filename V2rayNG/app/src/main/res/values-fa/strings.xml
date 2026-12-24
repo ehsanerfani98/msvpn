@@ -208,12 +208,20 @@
 
     <string name="connection_test_pending">اتصال را بررسی کنید</string>
     <string name="connection_test_testing">در حال آزمایش...</string>
-    <string name="connection_test_available">موفق: پینگ [ %d , %d ] </string>
+    <string name="connection_test_available">موفق: پینگ [ %1$d , %2$d ] </string>
     <string name="connection_test_error">اتصال به اینترنت شناسایی نشد: %s</string>
     <string name="connection_test_fail">اینترنت در دسترس نیست</string>
     <string name="connection_test_error_status_code">کد خطا: #%d</string>
     <string name="connection_connected">متصل است، برای بررسی اتصال ضربه بزنید</string>
     <string name="connection_not_connected">متصل نیست</string>
+
+    <!-- About screen (restored strings missing in the public snapshot) -->
+    <string name="about_version">نسخه</string>
+    <string name="about_description">MahsaNG یک کلاینت v2rayNG برای ارائه VPN رایگان به همه است.</string>
+    <string name="about_section_links">پیوندها</string>
+    <string name="about_github">گیت‌هاب</string>
+    <string name="about_github_subtitle">پروژه را در گیت‌هاب ستاره‌دار کنید</string>
+    <string name="about_section_legal">قانونی</string>
 
 
     <string-array name="share_method">

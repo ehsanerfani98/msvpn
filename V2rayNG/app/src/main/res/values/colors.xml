@@ -62,4 +62,12 @@
     <color name="color_sponsor_fix">#363636</color>
     <color name="color_footer_toolbox">#575757</color>
 
+    <!-- restored colors (missing in the public snapshot) -->
+    <color name="colorBackground">#FFFFFF</color>
+    <color name="colorAccentTheme">#f97910</color>
+    <color name="cardview_background">#FFFFFF</color>
+    <color name="snackbar_border">#F44336</color>
+    <color name="donor_grad_start">#f97910</color>
+    <color name="donor_stroke">#f97910</color>
+
 </resources>
